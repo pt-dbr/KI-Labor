@@ -6,7 +6,6 @@ body { margin: 0; }
 .top-inner, .actions { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; }
 .top-inner { min-height: 76px; padding-block: .6rem; }
 .school { margin-right: auto; color: #375658; font-size: .9rem; }
-.brand { font-weight: 850; border: 0; padding-left: 0; color: #133235; }
 button, input, select { font: inherit; }
 button, .upload, select { min-height: 46px; border: 1px solid var(--line); background: white; color: var(--teal); border-radius: .7rem; padding: .55rem .85rem; font-weight: 700; cursor: pointer; }
 button:hover, .upload:hover { background: #e6f8f4; }
@@ -153,7 +152,7 @@ button.danger:hover { background: #7b2a33; }
 .top { position: sticky; top: 0; z-index: 3; }
 .top-inner { min-height: var(--lab-header-height); }
 .feedback { top: var(--lab-header-height); }
-.top-inner .brand { display: inline-flex; align-items: center; gap: .45rem; }
+.lab-brand { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
 .pt-lab-logo { display: block; flex: none; object-fit: contain; }
 .learning-help details p + p, .learning-help li + li { margin-top: .45rem; }
 .mode.mode-c { background: var(--grain), linear-gradient(145deg,#f4f9f6,#c6dcd5); color: #122a3c; border: 2px solid #1a454b; box-shadow: 0 5px #153f45; }
@@ -186,12 +185,16 @@ button.danger:hover { background: #7b2a33; }
 .expert .gallery img, .expert .photo{width:min(9rem,100%);aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:.55rem;border:1px solid var(--line)}
 .expert .gallery button{padding:.25rem;display:grid;justify-items:center}
 .expert [hidden]{display:none!important}
-@media (max-width: 620px) {
-  :root { --lab-header-height: 68px; }
-  .top-inner { flex-wrap: nowrap; gap: .35rem; }
+@media (max-width: 960px) {
   .top-inner .school { display: none; }
-  .top-inner .brand, .top-inner .reset { padding-inline: .5rem; }
-  .top-inner .brand { white-space: nowrap; }
+  .top-inner .lab-brand { margin-inline-end: auto; }
+}
+@media (max-width: 620px) {
+  :root { --lab-header-height: 0px; }
+  .top { position: static; }
+  .top-inner { gap: .35rem; }
+  .top-inner .lab-brand { flex-basis: 100%; }
+  .top-inner #home, .top-inner .reset { padding-inline: .5rem; }
   .top-inner .reset { font-size: .79rem; line-height: 1.2; }
 }
 
