@@ -14,6 +14,8 @@ button:hover, .upload:hover { background: #e6f8f4; }
 :focus-visible { outline: 3px solid #007e74; outline-offset: 3px; }
 button:disabled, fieldset:disabled .upload { opacity: .55; cursor: default; }
 .reset { color: #8a3138; }
+.portal-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 46px; padding-inline: .65rem; color: #24475b; font-weight: 700; text-underline-offset: .18em; }
+.portal-link small { font-weight: 500; }
 .primary, .danger { color: white; background: var(--teal); border-color: transparent; }
 .primary:hover { background: #00534d; }
 .danger { background: #922e39; }

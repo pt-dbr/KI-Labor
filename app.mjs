@@ -110,6 +110,24 @@ function modeSelector() {
       key.toUpperCase() + '</button>').join('') + '</nav>';
 }
 
+const helpByMode = {
+  a: ['Kategorie: ein Name für ähnliche Dinge, etwa „Stifte“. Trainingsdaten: Beispiele, aus denen die KI lernt.',
+    'Sammle Fotos von zwei Arten von Gegenständen. Gib jeder Art einen Namen. Trainiere die KI. Prüfe mit einem neuen Foto, welchen Namen die KI auswählt.'],
+  b: ['Merkmal: eine Eigenschaft, zum Beispiel die Farbe oder Form eines Gegenstands.',
+    'Sammle verschiedene Fotos. Wähle die Anzahl der Gruppen. Lass die KI die Fotos gruppieren. Vergleiche die Fotos in einer Gruppe.'],
+  c: ['Entscheidungsbaum: eine Folge von Fragen. Die Antworten bestimmen, welchen Weg du nimmst.',
+    'Beginne mit einer Ja-Nein-Frage. Ergänze beide Zweige. Teste deinen Baum mit einem Beispiel für jeden Zweig.'],
+};
+
+function learningHelp(mode) {
+  const [words, steps] = helpByMode[mode];
+  return '<section aria-labelledby="learning-help"><h2 id="learning-help">Freiwillige Hilfen</h2>' +
+    '<details><summary>Sprachhilfe und Satzanfänge</summary><p>' + words +
+    '</p><p>„Ich vermute, dass …“ · „Ich habe beobachtet, dass …“ · „Ein möglicher Grund ist …“</p></details>' +
+    '<details><summary>Schritt für Schritt</summary><p>' + steps + '</p></details>' +
+    '<details><summary>Meine Lernpause</summary><p>Wenn du eine Pause möchtest, lege das Gerät kurz zur Seite. Lass den Labortab geöffnet, damit du anschließend hier weiterarbeiten kannst.</p></details></section>';
+}
+
 function render() {
   disposeExpert?.();
   disposeExpert = undefined;
@@ -144,7 +162,8 @@ function render() {
       '<fieldset id="workspace">' + (view === 'a' ? supervised() : unsupervised()) + '</fieldset>' +
       '<section class="panel"><h2>Forscherauftrag</h2><ol>' + experiments[view].map(task => '<li>' + task + '</li>').join('') + '</ol></section>';
   main.innerHTML = content + (view === 'home' && state.messages.home ?
-    '<p class="status" role="status">' + escape(state.messages.home) + '</p>' : '') + faq;
+    '<p class="status" role="status">' + escape(state.messages.home) + '</p>' : '') +
+    (view === 'home' ? '' : learningHelp(view)) + faq;
   if (view === 'c') disposeExpert = mountExpertTree($('expert'));
 }
 
